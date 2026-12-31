@@ -371,25 +371,27 @@ if ($action = valider("action"))
             if (valider("connecte","SESSION"))
             if (isCoach($_SESSION["idUser"]))
             {
-				//choisir le pattern 
-				$ligne=compterLignes($pdo,$idMatch);
-                $pattern = choisir_pattern(compterLignes($pdo,$idMatch));
-				
+				$CODE = strtoupper(trim($CODE));
+				$pattern = '/^(\d{1,3})\s+(?:(BE)|(CR|CJ|E|S|F|BM|CSC|PD)\s+([1-9]\d?))$/';
+
                 if (preg_match($pattern, $CODE, $matches)) {
                     $min = (int) $matches[1];
                     if (!empty($matches[2])) {
                         $code = 'BE';
-                        $num = null;
+                        $num = 0;
                     } else {
                         $code = $matches[3];
                         $num = (int) $matches[4];
                     }
 
                     $idUser = chercher_numero($num,$idMatch);
+					if (!$idUser) {
+						$qs = "?view=details_match&id=$idMatch&msg=" .urlencode("Aucun joueur n°$num dans ce match.");
+						break;
+					}
 					$qs = verifier_action($idMatch,$idUser,$code,$min);
 					break;
                  } else {
-                    echo " Chaîne invalide\n";
 					$qs = "?view=details_match&id=$idMatch&msg=" .urlencode("Syntaxe invalide.");
 					break;
                 }

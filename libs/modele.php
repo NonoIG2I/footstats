@@ -1209,21 +1209,6 @@ function compterLignes($pdo,$idMatch) {
     return (int) $stmt->fetchColumn();
 }
 
-function choisir_pattern($ligne){
-    if ($ligne==11) {
-        return '/^([0-9]|[1-8][0-9]|90)\s(?:(BE)|(CR|CJ|E|S|F|BM|CSC|PD)\s([1-9]|1[0-1]))$/';
-    }
-    if ($ligne==12) {
-        return '/^([0-9]|[1-8][0-9]|90)\s(?:(BE)|(CR|CJ|E|S|F|BM|CSC|PD)\s([1-9]|1[0-2]))$/';
-    }
-    if ($ligne==13) {
-        return '/^([0-9]|[1-8][0-9]|90)\s(?:(BE)|(CR|CJ|E|S|F|BM|CSC|PD)\s([1-9]|1[0-3]))$/';
-    }
-    if ($ligne==14) {
-        return '/^([0-9]|[1-8][0-9]|90)\s(?:(BE)|(CR|CJ|E|S|F|BM|CSC|PD)\s([1-9]|1[0-4]))$/';
-    }
-}
-
 function est_termine($idmatch){
     $SQL ="SELECT terminé FROM Matchs WHERE id_match='$idmatch'";
 	return SQLGetChamp($SQL); 

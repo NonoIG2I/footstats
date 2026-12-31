@@ -94,6 +94,21 @@ else {
 			<h2>Ajouter un événement</h2>
 			<p>FORMAT : MIN CODE NUM</p>
 
+			<div style="background:#202221;color:#eee;border:1px solid #d4af37;border-radius:10px;padding:10px 15px;margin-bottom:15px;max-width:640px;font-size:13px;">
+				<strong style="color:#d4af37;">Pense-bête</strong> (MIN : minute, NUM : n° du joueur, ex. <code>3 CJ 9</code>)
+				<table style="width:100%;margin-top:6px;">
+					<tr><td style="color:#d4af37;width:50px;"><b>BM</b></td><td>But marqué</td><td><code>12 BM 9</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>PD</b></td><td>Passe décisive</td><td><code>12 PD 7</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>CSC</b></td><td>But contre son camp</td><td><code>40 CSC 4</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>F</b></td><td>Faute</td><td><code>25 F 13</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>CJ</b></td><td>Carton jaune (2e = exclusion)</td><td><code>3 CJ 9</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>CR</b></td><td>Carton rouge (exclusion)</td><td><code>7 CR 13</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>E</b></td><td>Entrée d'un remplaçant</td><td><code>60 E 14</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>S</b></td><td>Sortie (juste après l'entrée, même minute)</td><td><code>60 S 5</code></td></tr>
+					<tr><td style="color:#d4af37;"><b>BE</b></td><td>But encaissé (sans numéro)</td><td><code>75 BE</code></td></tr>
+				</table>
+			</div>
+
 			<?php
 			mkForm("controleur.php");
             mkInput("text","CODE","", "Entrez l'action"); 
