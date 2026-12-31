@@ -399,7 +399,7 @@ if ($action = valider("action"))
 	}
 }
 
-$urlBase = dirname($_SERVER["PHP_SELF"]) . "/index.php";
+$urlBase = rtrim(dirname($_SERVER["PHP_SELF"]), '/\\') . "/index.php";
 
 if ($qs == "") {
 	$qs = parse_url($_SERVER["HTTP_REFERER"]. "&cle=val", PHP_URL_QUERY);
