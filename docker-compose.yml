@@ -1,0 +1,44 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-FOOTSTATS}
+      DB_USER: ${DB_USER:-footstats}
+      DB_PASS: "${DB_PASS:?DB_PASS manquant, copiez .env.example en .env}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    command: --sql-mode="STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-FOOTSTATS}
+      MYSQL_USER: ${DB_USER:-footstats}
+      MYSQL_PASSWORD: "${DB_PASS:?DB_PASS manquant}"
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASS:?DB_ROOT_PASS manquant}"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/footstats.sql:/docker-entrypoint-initdb.d/footstats.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    profiles: ["tools"]
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
